@@ -1,8 +1,7 @@
-interface EmployeeProps {
-  name: string
-  role: string
-  isActive: boolean
-  department: string
+import type { Employee } from "../types/employee";
+
+interface EmployeeCardProps {
+  employee: Employee;
 }
 
 const departmentColors: Record<string, string> = {
@@ -11,40 +10,39 @@ const departmentColors: Record<string, string> = {
   Finance: "border-yellow-500",
   Marketing: "border-pink-500",
   Operations: "border-purple-500",
-}
+};
 
 export default function EmployeeCard({
-  name,
-  role,
-  isActive,
-  department,
-}: EmployeeProps) {
+  employee,
+}: EmployeeCardProps) {
   const borderColor =
-    departmentColors[department] ?? "border-gray-400"
+    departmentColors[employee.department] ?? "border-gray-300";
 
   return (
-    <div className={`border-2 ${borderColor} rounded-lg p-4`}>
-      <h2 className="text-xl font-bold">
-        {name}
+    <div
+      className={`rounded-xl border-2 ${borderColor} bg-white p-5 shadow-md`}
+    >
+      <h2 className="text-xl font-bold text-gray-800">
+        {employee.name}
       </h2>
 
-      <p className="text-gray-600">
-        {role}
+      <p className="mt-2 text-gray-600">
+        {employee.role}
       </p>
 
-      <p className="text-sm">
-        Department: {department}
+      <p className="mt-1 text-sm text-gray-500">
+        Department: {employee.department}
       </p>
 
       <span
-        className={`inline-block mt-2 px-3 py-1 rounded-full text-sm ${
-          isActive
+        className={`mt-4 inline-block rounded-full px-3 py-1 text-sm font-medium ${
+          employee.isActive
             ? "bg-green-100 text-green-700"
             : "bg-red-100 text-red-700"
         }`}
       >
-        {isActive ? "Active" : "Inactive"}
+        {employee.isActive ? "Active" : "Inactive"}
       </span>
     </div>
-  )
+  );
 }
