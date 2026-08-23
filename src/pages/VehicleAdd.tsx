@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import api from "../lib/api";
+import axios from "axios";
 
 interface FormData {
   name: string;
@@ -23,20 +24,29 @@ export default function VehicleAdd() {
 
   // POST dengan useMutation
   const addMutation = useMutation({
-    mutationFn: async (data: FormData) => {
-      await api.post("/vehicles", data);
-    },
-    onSuccess: () => {
-      // Invalidate queries agar data di-refresh
-      queryClient.invalidateQueries({ queryKey: ["vehicles"] });
-      // Redirect ke list
-      navigate("/vehicles");
-    },
-    onError: (err: any) => {
-      const message = err.response?.data?.message || "Gagal menambah kendaraan";
+  mutationFn: async (data: FormData) => {
+    await api.post("/vehicles", data);
+  },
+
+  onSuccess: () => {
+    // Invalidate queries agar data di-refresh
+    queryClient.invalidateQueries({ queryKey: ["vehicles"] });
+
+    // Redirect ke list
+    navigate("/vehicles");
+  },
+
+  onError: (err: unknown) => {
+    if (axios.isAxiosError(err)) {
+      const message =
+        err.response?.data?.message || "Gagal menambah kendaraan";
+
       alert(message);
-    },
-  });
+    } else {
+      alert("Gagal menambah kendaraan");
+    }
+  },
+});
 
   const onSubmit = (data: FormData) => {
     addMutation.mutate(data);

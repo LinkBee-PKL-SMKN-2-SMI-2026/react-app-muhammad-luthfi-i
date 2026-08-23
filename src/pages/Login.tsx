@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import api from "../lib/api";
 import { useAuthStore } from "../stores/useAuthStore";
+import axios from "axios";
 
 interface LoginForm {
   email: string;
@@ -27,10 +28,17 @@ export default function Login() {
       const token = response.data.data.accessToken;
       login(token);
       navigate("/vehicles");
-    } catch (err: any) {
-      const message = err.response?.data?.message || "Login gagal. Periksa email dan password.";
+    } catch (err: unknown) {
+    if (axios.isAxiosError(err)) {
+      const message =
+        err.response?.data?.message ||
+        "Login gagal. Periksa email dan password.";
+
       setError(message);
+    } else {
+      setError("Login gagal. Terjadi kesalahan.");
     }
+  }
   };
 
   return (

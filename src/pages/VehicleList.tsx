@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "../lib/api";
 import type { Vehicle } from "../types/Vehicle";
 import VehicleCard from "../components/VehicleCard";
+import axios from "axios";
 
 export default function VehicleList() {
   const queryClient = useQueryClient();
@@ -17,18 +18,26 @@ export default function VehicleList() {
 
   // DELETE dengan useMutation
   const deleteMutation = useMutation({
-    mutationFn: async (id: string) => {
-      await api.delete(`/vehicles/${id}`);
-    },
-    onSuccess: () => {
-      // Invalidate queries agar data di-refresh otomatis
-      queryClient.invalidateQueries({ queryKey: ["vehicles"] });
-    },
-    onError: (err: any) => {
-      const message = err.response?.data?.message || "Gagal menghapus kendaraan";
+  mutationFn: async (id: string) => {
+    await api.delete(`/vehicles/${id}`);
+  },
+
+  onSuccess: () => {
+    // Invalidate queries agar data di-refresh otomatis
+    queryClient.invalidateQueries({ queryKey: ["vehicles"] });
+  },
+
+  onError: (err: unknown) => {
+    if (axios.isAxiosError(err)) {
+      const message =
+        err.response?.data?.message || "Gagal menghapus kendaraan";
+
       alert(message);
-    },
-  });
+    } else {
+      alert("Gagal menghapus kendaraan");
+    }
+  },
+});
 
   const handleDelete = (id: string) => {
     const confirm = window.confirm("Apakah kamu yakin ingin menghapus kendaraan ini?");
