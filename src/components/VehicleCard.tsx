@@ -1,10 +1,11 @@
-import type { Vehicle } from "../types/vehicle";
+import type { Vehicle } from "../types/Vehicle";
 
 interface VehicleCardProps {
   vehicle: Vehicle;
+  onDelete: (id: string) => void;
 }
 
-export function VehicleCard({ vehicle }: VehicleCardProps) {
+export function VehicleCard({ vehicle, onDelete }: VehicleCardProps) {
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
       {/* Nama + Badge */}
@@ -24,7 +25,7 @@ export function VehicleCard({ vehicle }: VehicleCardProps) {
       </div>
 
       {/* Info */}
-      <div className="space-y-1 text-xs">
+      <div className="space-y-1 text-xs mb-3">
         <p className="text-gray-500">
           <span className="font-medium text-gray-700">Brand:</span> {vehicle.brand}
         </p>
@@ -35,6 +36,14 @@ export function VehicleCard({ vehicle }: VehicleCardProps) {
           <span className="font-medium text-gray-700">Kategori:</span> {vehicle.category.name}
         </p>
       </div>
+
+      {/* Tombol Hapus */}
+      <button
+        onClick={() => onDelete(vehicle.id)}
+        className="w-full bg-red-500 hover:bg-red-600 text-white text-xs font-semibold py-1.5 rounded transition-colors cursor-pointer"
+      >
+        Hapus
+      </button>
     </div>
   );
 }
