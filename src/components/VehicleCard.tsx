@@ -5,12 +5,20 @@ interface VehicleCardProps {
   onDelete: (id: string) => void;
 }
 
-export function VehicleCard({ vehicle, onDelete }: VehicleCardProps) {
+export default function VehicleCard({ vehicle, onDelete }: VehicleCardProps) {
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
-      {/* Nama + Badge */}
-      <div className="flex justify-between items-start mb-3">
-        <h3 className="font-bold text-gray-800 text-sm leading-tight pr-2">
+    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 relative">
+      {/* Tombol Hapus - Pojok Kanan Atas */}
+      <button
+        onClick={() => onDelete(vehicle.id)}
+        className="absolute top-2 right-2 bg-red-500 hover:bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded cursor-pointer transition-colors"
+      >
+        Hapus
+      </button>
+
+      {/* Nama + Badge Transmisi */}
+      <div className="flex justify-between items-start mb-3 pr-12">
+        <h3 className="font-bold text-gray-800 text-sm leading-tight">
           {vehicle.name}
         </h3>
         <span
@@ -25,7 +33,7 @@ export function VehicleCard({ vehicle, onDelete }: VehicleCardProps) {
       </div>
 
       {/* Info */}
-      <div className="space-y-1 text-xs mb-3">
+      <div className="space-y-1 text-xs">
         <p className="text-gray-500">
           <span className="font-medium text-gray-700">Brand:</span> {vehicle.brand}
         </p>
@@ -36,14 +44,6 @@ export function VehicleCard({ vehicle, onDelete }: VehicleCardProps) {
           <span className="font-medium text-gray-700">Kategori:</span> {vehicle.category.name}
         </p>
       </div>
-
-      {/* Tombol Hapus */}
-      <button
-        onClick={() => onDelete(vehicle.id)}
-        className="w-full bg-red-500 hover:bg-red-600 text-white text-xs font-semibold py-1.5 rounded transition-colors cursor-pointer"
-      >
-        Hapus
-      </button>
     </div>
   );
 }

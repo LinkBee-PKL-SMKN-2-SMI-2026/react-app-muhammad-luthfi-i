@@ -12,11 +12,3 @@ export interface Vehicle {
   category: Category;
   categoryId: string;
 }
-
-export interface VehicleFormData {
-  name: string;
-  brand: string;
-  plateNumber: string;
-  transmission: "MANUAL" | "AUTOMATIC";
-  categoryId: string;
-}
